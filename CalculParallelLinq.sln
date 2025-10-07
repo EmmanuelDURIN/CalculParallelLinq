@@ -1,7 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30225.117
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculParallelLinq", "CalculParallelLinq\CalculParallelLinq.csproj", "{EF20516F-E625-47CD-B6FA-9CD8A662ED52}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculParallelLinqNetCore", "CalculParallelLinqNetCore\CalculParallelLinqNetCore.csproj", "{A5AE0118-D3A5-41B6-9604-F2FE58FA985F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -13,8 +17,15 @@ Global
 		{EF20516F-E625-47CD-B6FA-9CD8A662ED52}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF20516F-E625-47CD-B6FA-9CD8A662ED52}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF20516F-E625-47CD-B6FA-9CD8A662ED52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5AE0118-D3A5-41B6-9604-F2FE58FA985F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5AE0118-D3A5-41B6-9604-F2FE58FA985F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5AE0118-D3A5-41B6-9604-F2FE58FA985F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5AE0118-D3A5-41B6-9604-F2FE58FA985F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B7F13ACA-D98F-4B44-8245-DDE3B3405E65}
 	EndGlobalSection
 EndGlobal

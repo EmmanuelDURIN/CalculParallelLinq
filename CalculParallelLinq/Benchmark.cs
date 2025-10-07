@@ -1,22 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CalculParallelLinq
 {
-  public static class Benchmark
-  {
-    public static void Run(Action a, [CallerMemberName] String label = "")
+    // SOLID principle down there 
+    // Single Responsibility Principle
+    // Open Closed Principle
+    // Liskov Substitution
+    // Interface Segregation Principle
+    // Dependency Inversion 
+    // functional programming is very good at SRP
+    public static class Benchmark
     {
-      Stopwatch stopwatch = new Stopwatch();
-      stopwatch.Start();
-      a();
-      stopwatch.Stop();
-      Console.WriteLine($"${label} {stopwatch.ElapsedMilliseconds} ms");
+        public static void Run(Action a, [CallerMemberName] string label = null)
+        {
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+            a();
+            stopwatch.Stop();
+            Console.WriteLine($"  {label} {stopwatch.ElapsedMilliseconds} ms");
+        }
     }
-  }
 }
