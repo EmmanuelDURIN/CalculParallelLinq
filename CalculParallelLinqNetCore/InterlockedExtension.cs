@@ -12,6 +12,7 @@ namespace CalculParallelLinqNetCore
                 double currentValue = newCurrentValue;
                 double newValue = currentValue + value;
                 newCurrentValue = Interlocked.CompareExchange(ref location1, newValue, currentValue);
+                // For preventing Nan problems
                 if (newCurrentValue.Equals(currentValue))
                     return newValue;
             }
