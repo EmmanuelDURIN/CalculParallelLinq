@@ -46,7 +46,7 @@ namespace CalculParallelLinq
             somme *= intervalLength / nbSamples;
             stopwatch.Stop();
             long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
+            Console.WriteLine($"CalculSomme : Elapsed time {elapsedMilliseconds} ms");
             Console.WriteLine("Surface is " + somme);
         }
         private static void CalculSommeLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
@@ -63,7 +63,7 @@ namespace CalculParallelLinq
 
             stopwatch.Stop();
             long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
+            Console.WriteLine($"CalculSommeLinq : Elapsed time {elapsedMilliseconds} ms");
             Console.WriteLine("Surface is " + somme);
         }
         private static void CalculSommeParallelLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
@@ -81,7 +81,7 @@ namespace CalculParallelLinq
 
             stopwatch.Stop();
             long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
+            Console.WriteLine($"CalculSommeParallelLinq : Elapsed time {elapsedMilliseconds} ms");
             Console.WriteLine("Surface is " + somme);
         }
 
@@ -109,7 +109,7 @@ namespace CalculParallelLinq
 
             stopwatch.Stop();
             long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
+            Console.WriteLine($"CalculSommeParallelFor : Elapsed time {elapsedMilliseconds} ms");
             Console.WriteLine("Surface is " + somme);
         }
 
