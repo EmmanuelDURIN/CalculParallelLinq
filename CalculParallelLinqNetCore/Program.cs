@@ -13,7 +13,7 @@ namespace CalculParallelLinqNetCore
         {
             double xMin = 0;
             double xMax = Math.PI / 2;
-            const int nbSamples = 1000_000_000;
+            const int nbSamples = 500_000_000;
 
             // Parallel.For always wins
             //Func<double, double> f = Math.Cos;
@@ -32,11 +32,29 @@ namespace CalculParallelLinqNetCore
             //  return x;
             //});
         }
-        private static void CalculSomme(double xMin, double xMax, int nbSamples,
-          Func<double, double> f)
+        private static void CalculSommeParallelLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
         {
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Start();
+            double somme = 0.0;
+            double intervalLength = xMax - xMin;
+            double stepWidth = intervalLength / nbSamples;
+
+            somme = Enumerable.Range(0, nbSamples)
+              .AsParallel()
+              .Sum(i => f(i * stepWidth + xMin))
+              * intervalLength / nbSamples;
+            Console.WriteLine("Surface is " + somme);
+        }
+        private static void CalculSommeBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
+            => Benchmark.Run(() => CalculSomme(xMin, xMax, nbSamples, f));
+        private static void CalculSommeLinqBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
+            => Benchmark.Run(() => CalculSommeLinq(xMin, xMax, nbSamples, f));
+        private static void CalculSommeParalleleBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
+            => Benchmark.Run(() => { CalculSommeParallele(xMin, xMax, nbSamples, f); });
+        private static void CalculSommeParallelForBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
+            => Benchmark.Run(() => CalculSommeParallelFor(xMin, xMax, nbSamples, f));
+        private static void CalculSomme(double xMin, double xMax, int nbSamples,
+                Func<double, double> f)
+        {
             double somme = 0.0;
             double intervalLength = xMax - xMin;
             double stepWidth = intervalLength / nbSamples;
@@ -47,31 +65,30 @@ namespace CalculParallelLinqNetCore
                 somme += height;
             }
             somme *= stepWidth;
-            stopwatch.Stop();
-            long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
             Console.WriteLine("Surface is " + somme);
         }
-        private static void CalculSommeParallelLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
+        private static double CalculSommeLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
         {
             double somme = 0.0;
             double intervalLength = xMax - xMin;
             double stepWidth = intervalLength / nbSamples;
-
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Start();
             somme = Enumerable.Range(0, nbSamples)
-              .AsParallel()
-              .Sum(i => f(i * stepWidth + xMin))
-              * intervalLength / nbSamples;
-
-            stopwatch.Stop();
-            long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-            Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
+             .Sum(i => f(i * stepWidth + xMin))
+             * stepWidth;
+            Console.WriteLine("Surface is " + somme);
+            return somme;
+        }
+        private static void CalculSommeParallele(double xMin, double xMax, int nbSamples, Func<double, double> f)
+        {
+            double somme = 0.0;
+            double intervalLength = xMax - xMin;
+            double stepWidth = intervalLength / nbSamples;
+            somme = Enumerable.Range(0, nbSamples)
+                              .AsParallel()
+                              .Sum(i => f(i * stepWidth + xMin))
+                              * intervalLength / nbSamples;
             Console.WriteLine("Surface is " + somme);
         }
-        private static void CalculSommeParallelForBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
-            => Benchmark.Run(() => CalculSommeParallelFor(xMin, xMax, nbSamples, f));
         private static void CalculSommeParallelFor(double xMin, double xMax, int nbSamples, Func<double, double> f)
         {
             double somme = 0.0;
@@ -98,54 +115,6 @@ namespace CalculParallelLinqNetCore
                     InterlockedExtension.Add(ref somme, threadLocalResult);
                 }
             );
-            Console.WriteLine("Surface is " + somme);
-        }
-
-        private static void CalculSommeBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
-            => Benchmark.Run(() => CalculSomme(xMin, xMax, nbSamples, f));
-        //private static void CalculSommeLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
-        //{
-        //    double somme = 0.0;
-        //    double intervalLength = xMax - xMin;
-        //    double stepWidth = intervalLength / nbSamples;
-
-        //    Stopwatch stopwatch = new Stopwatch();
-        //    stopwatch.Start();
-        //    somme = Enumerable.Range(0, nbSamples)
-        //                      .Sum(i => f(i * stepWidth + xMin))
-        //                      * intervalLength / nbSamples;
-
-        //    stopwatch.Stop();
-        //    long elapsedMilliseconds = stopwatch.ElapsedMilliseconds;
-        //    Console.WriteLine($"Elapsed time {elapsedMilliseconds} ms");
-        //    Console.WriteLine("Surface is " + somme);
-        //}
-        private static double CalculSommeLinq(double xMin, double xMax, int nbSamples, Func<double, double> f)
-        {
-            double somme = 0.0;
-            double intervalLength = xMax - xMin;
-            double stepWidth = intervalLength / nbSamples;
-            somme = Enumerable.Range(0, nbSamples)
-             .Sum(i => f(i * stepWidth + xMin))
-             * intervalLength / nbSamples;
-            Console.WriteLine("Surface is " + somme);
-            return somme;
-        }
-        private static void CalculSommeLinqBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
-            => Benchmark.Run(() => CalculSommeLinq(xMin, xMax, nbSamples, f));
-        private static void CalculSommeParalleleBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
-        {
-            double somme = 0.0;
-            double intervalLength = xMax - xMin;
-            double stepWidth = intervalLength / nbSamples;
-
-            Benchmark.Run(() =>
-            {
-                somme = Enumerable.Range(0, nbSamples)
-                                  .AsParallel()
-                                  .Sum(i => f(i * stepWidth + xMin))
-                                  * intervalLength / nbSamples;
-            });
             Console.WriteLine("Surface is " + somme);
         }
         private static void CalculSuite(double intervalLength, Func<double, double> f)
