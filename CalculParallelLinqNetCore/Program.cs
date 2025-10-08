@@ -90,11 +90,12 @@ namespace CalculParallelLinqNetCore
                 localFinally: threadLocalResult =>
                 {
                     // besoin de verrou car c'est une addition par tous les threads sur une var. partagée
-                    lock (privateLock)
-                    {
-                        // Not thread safe
-                        somme += threadLocalResult;
-                    }
+                    //lock (privateLock)
+                    //{
+                    //    // Not thread safe
+                    //    somme += threadLocalResult;
+                    //}
+                    InterlockedExtension.Add(ref somme, threadLocalResult);
                 }
             );
             Console.WriteLine("Surface is " + somme);
