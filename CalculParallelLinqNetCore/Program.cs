@@ -26,6 +26,7 @@ namespace CalculParallelLinqNetCore
       CalculSommeLinqBenchmarkRun(xMin, xMax, nbSamples, f);
       CalculSommeParalleleBenchmarkRun(xMin, xMax, nbSamples, f);
       CalculSommeParallelForBenchmarkRun(xMin, xMax, nbSamples, f);
+      CalculSommeInterlockedParallelForBenchmarkRun(xMin, xMax, nbSamples, f);
       //CalculSuite(intervalLength, x =>
       //{
       //  System.Diagnostics.Debug.WriteLine("Thread : {0}; i : {1}", Thread.CurrentThread.ManagedThreadId, x);
@@ -52,6 +53,9 @@ namespace CalculParallelLinqNetCore
         => Benchmark.Run(() => { CalculSommeParallele(xMin, xMax, nbSamples, f); });
     private static void CalculSommeParallelForBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
         => Benchmark.Run(() => CalculSommeParallelFor(xMin, xMax, nbSamples, f));
+    private static void CalculSommeInterlockedParallelForBenchmarkRun(double xMin, double xMax, int nbSamples, Func<double, double> f)
+          => Benchmark.Run(() => CalculSommeInterlockedParallelFor(xMin, xMax, nbSamples, f));
+
     private static void CalculSomme(double xMin, double xMax, int nbSamples,
             Func<double, double> f)
     {
@@ -107,11 +111,30 @@ namespace CalculParallelLinqNetCore
           localFinally: threadLocalResult =>
           {
             // Besoin de verrou car c'est une addition par tous les threads sur une var. partagée
-            //lock (privateLock)
-            //{
-            //    // Not thread safe
-            //    somme += threadLocalResult;
-            //}
+            lock (privateLock)
+            {
+              // Not thread safe
+              somme += threadLocalResult;
+            }
+          }
+      );
+      Console.WriteLine("Surface is " + somme);
+    }
+    private static void CalculSommeInterlockedParallelFor(double xMin, double xMax, int nbSamples, Func<double, double> f)
+    {
+      double somme = 0.0;
+      double intervalLength = xMax - xMin;
+      double stepWidth = intervalLength / nbSamples;
+
+      Parallel.For(
+          0,
+          nbSamples,
+          localInit: () => 0.0,
+          // pas besoin de verrou car c'est une addition locale à un thread
+          body: (i, state, previousResult) => f(i * stepWidth + xMin) * stepWidth
+                                                  + previousResult,
+          localFinally: threadLocalResult =>
+          {
             InterlockedExtension.Add(ref somme, threadLocalResult);
           }
       );
