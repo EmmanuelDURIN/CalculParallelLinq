@@ -12,7 +12,7 @@ namespace CalculParallelLinq
         {
             double xMin = 0;
             double xMax = Math.PI / 2;
-            const int nbSamples = 40_000_000;
+            const int nbSamples = 500_000_000;
 
             Func<double, double> f = Math.Cos;
             CalculSomme(xMin, xMax, nbSamples, f);
